@@ -129,3 +129,5 @@ normal** (`miClave123`, no el hash) y seleccione el rol correspondiente → **In
   "activo": true
 }
 ```
+
+Modulo de gestion de alumnos con login por roles.

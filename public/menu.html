@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniCamacho — Menú Principal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body class="menu-page">
+
+  <!-- Navbar superior -->
+  <nav class="navbar navbar-dark bg-primary px-4 shadow">
+    <div class="d-flex align-items-center gap-3">
+      <!-- Logo UniCamacho -->
+      <img src="img/logo_unicamacho.png" alt="UniCamacho" height="45" class="navbar-logo-white">
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-white small" id="infoUsuario">
+        <i class="fas fa-user-circle me-1"></i>
+        <span id="nombreUsuario">...</span>
+        <span class="badge bg-warning text-dark ms-1" id="badgeRol">...</span>
+      </span>
+      <button class="btn btn-outline-light btn-sm" onclick="cerrarSesion()">
+        <i class="fas fa-sign-out-alt me-1"></i>Salir
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">Menú Principal</h2>
+      <p class="text-muted">Sistema de Gestión Académica — Base de datos: <code>unicamacho</code></p>
+    </div>
+
+    <!-- Tarjetas del menú -->
+    <div class="row justify-content-center g-4">
+
+      <!-- Gestionar Alumnos -->
+      <div class="col-md-4">
+        <div class="card menu-card text-center shadow h-100 border-0"
+             onclick="window.location.href='/alumnos.html'" style="cursor:pointer;">
+          <div class="card-body py-5">
+            <div class="menu-icon bg-primary text-white rounded-circle mx-auto mb-4"
+                 style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+              <i class="fas fa-users fa-2x"></i>
+            </div>
+            <h5 class="fw-bold text-primary">Gestionar Alumnos</h5>
+            <p class="text-muted small mt-2">
+              Consultar, crear, editar y eliminar registros
+              de la colección <code>alumnos</code>
+            </p>
+            <span class="badge bg-primary mt-1">Colección: alumnos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info de BD (pedagógico) -->
+      <div class="col-md-4">
+        <div class="card menu-card text-center shadow h-100 border-0 card-info-bd">
+          <div class="card-body py-5">
+            <div class="menu-icon bg-success text-white rounded-circle mx-auto mb-4"
+                 style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+              <i class="fas fa-database fa-2x"></i>
+            </div>
+            <h5 class="fw-bold text-success">Base de Datos</h5>
+            <p class="text-muted small mt-2 mb-3">Estado de las colecciones MongoDB</p>
+            <div id="infoColecciones" class="text-start small">
+              <div class="d-flex justify-content-between border-bottom py-1">
+                <span><i class="fas fa-layer-group text-primary me-1"></i> usuarios</span>
+                <span class="badge bg-secondary" id="cntUsuarios">...</span>
+              </div>
+              <div class="d-flex justify-content-between border-bottom py-1">
+                <span><i class="fas fa-layer-group text-primary me-1"></i> alumnos</span>
+                <span class="badge bg-secondary" id="cntAlumnos">...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Panel de información pedagógica -->
+    <div class="row justify-content-center mt-4">
+      <div class="col-md-8">
+        <div class="card border-0 bg-light shadow-sm">
+          <div class="card-body">
+            <h6 class="text-primary fw-bold mb-3">
+              <i class="fas fa-lightbulb me-2 text-warning"></i>
+              Conexión activa con MongoDB
+            </h6>
+            <div class="row g-2 small text-muted">
+              <div class="col-6">
+                <i class="fas fa-server text-primary me-1"></i>
+                <strong>Host:</strong> localhost:27017
+              </div>
+              <div class="col-6">
+                <i class="fas fa-database text-primary me-1"></i>
+                <strong>Base de datos:</strong> unicamacho
+              </div>
+              <div class="col-6">
+                <i class="fas fa-plug text-success me-1"></i>
+                <strong>ODM:</strong> Mongoose
+              </div>
+              <div class="col-6">
+                <i class="fas fa-code text-primary me-1"></i>
+                <strong>Backend:</strong> Node.js + Express
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ── Verificar sesión al cargar ───────────────────────────
+    const token   = localStorage.getItem('token');
+    const usuario = JSON.parse(localStorage.getItem('usuario') || 'null');
+
+    if (!token || !usuario) {
+      window.location.href = '/login.html';
+    } else {
+      document.getElementById('nombreUsuario').textContent = usuario.nombre;
+      document.getElementById('badgeRol').textContent = usuario.rol.toUpperCase();
+      cargarContadores();
+    }
+
+    // ── Cargar contadores de colecciones ─────────────────────
+    async function cargarContadores() {
+      try {
+        const r = await fetch('/api/alumnos', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const d = await r.json();
+        if (d.ok) {
+          document.getElementById('cntAlumnos').textContent = d.total + ' docs';
+          document.getElementById('cntAlumnos').className = 'badge bg-primary';
+        }
+        document.getElementById('cntUsuarios').textContent = '---';
+      } catch (e) {
+        console.error('Error cargando contadores:', e);
+      }
+    }
+
+    // ── Cerrar sesión ────────────────────────────────────────
+    async function cerrarSesion() {
+      try {
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+      } catch (e) { /* ignorar */ }
+      localStorage.removeItem('token');
+      localStorage.removeItem('usuario');
+      window.location.href = '/login.html';
+    }
+  </script>
+</body>
+</html>

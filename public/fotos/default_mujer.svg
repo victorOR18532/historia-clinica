@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <circle cx="50" cy="50" r="50" fill="#D94A8A"/>
+  <!-- Cabeza -->
+  <circle cx="50" cy="34" r="15" fill="#F8D7E8"/>
+  <!-- Cabello -->
+  <path d="M28 32 Q30 16 50 16 Q70 16 72 32 Q72 20 50 18 Q28 20 28 32 Z" fill="#8B4513"/>
+  <!-- Cuerpo con vestido -->
+  <path d="M28 92 Q28 60 36 60 L38 50 Q50 55 62 50 L64 60 Q72 60 72 92 Z" fill="#F8D7E8"/>
+</svg>

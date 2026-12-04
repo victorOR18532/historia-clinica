@@ -1,0 +1,362 @@
+[
+  {
+    "codigo": "2021001",
+    "nombre": "María Fernanda",
+    "apellido": "González López",
+    "genero": "F",
+    "edad": 22,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 5,
+    "promedio": 4.2,
+    "activo": true,
+    "materias": ["Bases de Datos", "Ing. del Software III", "Redes I"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "San Fernando",
+      "telefono": "3001234501"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2019002",
+    "nombre": "Carlos Andrés",
+    "apellido": "Martínez Ríos",
+    "genero": "M",
+    "edad": 25,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 7,
+    "promedio": 3.8,
+    "activo": true,
+    "materias": ["Ing. del Software III", "Electiva I", "Proyecto de Grado"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "El Cedro",
+      "telefono": "3109876502"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2022003",
+    "nombre": "Laura Valentina",
+    "apellido": "Ospina Castro",
+    "genero": "F",
+    "edad": 20,
+    "programa": "Ingeniería Industrial",
+    "semestre": 3,
+    "promedio": 4.5,
+    "activo": true,
+    "materias": ["Cálculo II", "Física I", "Administración General"],
+    "direccion": {
+      "ciudad": "Palmira",
+      "barrio": "Centro",
+      "telefono": "3157654503"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2018004",
+    "nombre": "Jhon Sebastián",
+    "apellido": "Caicedo Peña",
+    "genero": "M",
+    "edad": 27,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 9,
+    "promedio": 3.5,
+    "activo": true,
+    "materias": ["Seminario de Grado", "Electiva II", "Práctica Empresarial"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Aguablanca",
+      "telefono": "3204321504"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2020005",
+    "nombre": "Daniela",
+    "apellido": "Herrera Muñoz",
+    "genero": "F",
+    "edad": 23,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 6,
+    "promedio": 4.0,
+    "activo": true,
+    "materias": ["Ing. del Software II", "Bases de Datos NoSQL", "Programación Web"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Versalles",
+      "telefono": "3053214505"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2023006",
+    "nombre": "Santiago",
+    "apellido": "Reyes Molina",
+    "genero": "M",
+    "edad": 19,
+    "programa": "Ingeniería Electrónica",
+    "semestre": 2,
+    "promedio": 3.9,
+    "activo": true,
+    "materias": ["Cálculo I", "Álgebra Lineal", "Fundamentos de Electrónica"],
+    "direccion": {
+      "ciudad": "Buenaventura",
+      "barrio": "La Independencia",
+      "telefono": "3178765506"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2021007",
+    "nombre": "Isabella",
+    "apellido": "Vargas Torres",
+    "genero": "F",
+    "edad": 22,
+    "programa": "Administración de Empresas",
+    "semestre": 4,
+    "promedio": 4.3,
+    "activo": true,
+    "materias": ["Contabilidad II", "Mercadeo", "Microeconomía"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Granada",
+      "telefono": "3119087507"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2019008",
+    "nombre": "Juan David",
+    "apellido": "Moreno Silva",
+    "genero": "M",
+    "edad": 26,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 8,
+    "promedio": 3.7,
+    "activo": true,
+    "materias": ["Ing. del Software IV", "Electiva III", "Redes II"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Limonar",
+      "telefono": "3002345508"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2023009",
+    "nombre": "Valentina",
+    "apellido": "Cruz Patiño",
+    "genero": "F",
+    "edad": 18,
+    "programa": "Ingeniería Industrial",
+    "semestre": 1,
+    "promedio": 4.6,
+    "activo": true,
+    "materias": ["Cálculo I", "Química General", "Fundamentos de Ingeniería"],
+    "direccion": {
+      "ciudad": "Jamundí",
+      "barrio": "Villa del Sur",
+      "telefono": "3146789509"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2018010",
+    "nombre": "Felipe",
+    "apellido": "Andrade Guerrero",
+    "genero": "M",
+    "edad": 28,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 10,
+    "promedio": 3.4,
+    "activo": false,
+    "materias": ["Proyecto de Grado II", "Electiva IV"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Bretaña",
+      "telefono": "3187654510"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2020011",
+    "nombre": "Andrea",
+    "apellido": "Salcedo Bermúdez",
+    "genero": "F",
+    "edad": 23,
+    "programa": "Contaduría Pública",
+    "semestre": 5,
+    "promedio": 4.1,
+    "activo": true,
+    "materias": ["Contabilidad III", "Tributaria I", "Auditoría"],
+    "direccion": {
+      "ciudad": "Yumbo",
+      "barrio": "Acopi",
+      "telefono": "3124321511"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2020012",
+    "nombre": "Diego Alejandro",
+    "apellido": "Lozano Ramos",
+    "genero": "M",
+    "edad": 23,
+    "programa": "Ingeniería Electrónica",
+    "semestre": 6,
+    "promedio": 3.6,
+    "activo": true,
+    "materias": ["Comunicaciones I", "Señales y Sistemas", "Electrónica Digital"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Calima",
+      "telefono": "3056789512"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2022013",
+    "nombre": "Natalia",
+    "apellido": "Quintero Ángel",
+    "genero": "F",
+    "edad": 21,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 3,
+    "promedio": 4.4,
+    "activo": true,
+    "materias": ["Programación Orientada a Objetos", "Matemáticas Discretas", "Bases de Datos I"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Chapinero",
+      "telefono": "3193456513"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2019014",
+    "nombre": "Andrés Felipe",
+    "apellido": "Giraldo Suárez",
+    "genero": "M",
+    "edad": 25,
+    "programa": "Ingeniería Industrial",
+    "semestre": 7,
+    "promedio": 3.9,
+    "activo": true,
+    "materias": ["Producción I", "Simulación", "Gestión de Calidad"],
+    "direccion": {
+      "ciudad": "Palmira",
+      "barrio": "El Recreo",
+      "telefono": "3011234514"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2021015",
+    "nombre": "Paula Alejandra",
+    "apellido": "Cardona Mesa",
+    "genero": "F",
+    "edad": 22,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 4,
+    "promedio": 4.2,
+    "activo": true,
+    "materias": ["Estructura de Datos", "Ing. del Software I", "Sistemas Operativos"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "San Nicolás",
+      "telefono": "3167890515"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2023016",
+    "nombre": "Luis Miguel",
+    "apellido": "Pedraza Niño",
+    "genero": "M",
+    "edad": 19,
+    "programa": "Administración de Empresas",
+    "semestre": 2,
+    "promedio": 3.8,
+    "activo": true,
+    "materias": ["Fundamentos de Administración", "Contabilidad I", "Economía General"],
+    "direccion": {
+      "ciudad": "Buga",
+      "barrio": "Centro Histórico",
+      "telefono": "3105678516"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2019017",
+    "nombre": "Juliana",
+    "apellido": "Betancourt Ríos",
+    "genero": "F",
+    "edad": 26,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 8,
+    "promedio": 4.0,
+    "activo": true,
+    "materias": ["Arquitectura de Software", "Seguridad Informática", "Ing. del Software IV"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Tequendama",
+      "telefono": "3139012517"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2020018",
+    "nombre": "Miguel Ángel",
+    "apellido": "Hurtado Soto",
+    "genero": "M",
+    "edad": 24,
+    "programa": "Ingeniería Electrónica",
+    "semestre": 5,
+    "promedio": 3.5,
+    "activo": true,
+    "materias": ["Microcontroladores", "Comunicaciones II", "Control Automático"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Departamental",
+      "telefono": "3022345518"
+    },
+    "foto": "fotos/default_hombre.png"
+  },
+  {
+    "codigo": "2023019",
+    "nombre": "Sofía",
+    "apellido": "Rengifo Calderón",
+    "genero": "F",
+    "edad": 18,
+    "programa": "Ingeniería de Sistemas",
+    "semestre": 1,
+    "promedio": 4.7,
+    "activo": true,
+    "materias": ["Fundamentos de Programación", "Cálculo I", "Inglés I"],
+    "direccion": {
+      "ciudad": "Cali",
+      "barrio": "Pance",
+      "telefono": "3156789519"
+    },
+    "foto": "fotos/default_mujer.svg"
+  },
+  {
+    "codigo": "2018020",
+    "nombre": "David Stiven",
+    "apellido": "Córdoba Mena",
+    "genero": "M",
+    "edad": 27,
+    "programa": "Ingeniería Industrial",
+    "semestre": 9,
+    "promedio": 3.3,
+    "activo": false,
+    "materias": ["Seminario Industrial", "Proyecto de Grado I"],
+    "direccion": {
+      "ciudad": "Tuluá",
+      "barrio": "La Inmaculada",
+      "telefono": "3083456520"
+    },
+    "foto": "fotos/default_hombre.png"
+  }
+]

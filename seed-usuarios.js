@@ -5,7 +5,8 @@
 //        (el servidor NO necesita estar corriendo)
 //
 //  Crea (o recrea) estos usuarios, todos con contraseña "demo1234":
-//    estudiante1  → rol estudiante
+//    estudiante1  → rol estudiante (alumno 2021001)
+//    estudiante2  → rol estudiante (alumno 2019002)
 //    docente1     → rol docente
 //    admin1       → rol administrativo
 //
@@ -18,7 +19,9 @@ const mongoose = require('mongoose');
 const Usuario  = require('./models/Usuario');
 
 const usuarios = [
-  { username: 'estudiante1', password: 'demo1234', nombre: 'Estudiante Demo',     rol: 'estudiante' },
+  // codigoAlumno vincula al usuario con su documento en la colección "alumnos"
+  { username: 'estudiante1', password: 'demo1234', nombre: 'María Fernanda González', rol: 'estudiante', codigoAlumno: '2021001' },
+  { username: 'estudiante2', password: 'demo1234', nombre: 'Carlos Andrés Martínez',  rol: 'estudiante', codigoAlumno: '2019002' },
   { username: 'docente1',    password: 'demo1234', nombre: 'Profesor Demo',       rol: 'docente' },
   { username: 'admin1',      password: 'demo1234', nombre: 'Administrativo Demo', rol: 'administrativo' }
 ];
@@ -35,7 +38,7 @@ async function seedUsuarios() {
 
       // new + save() → dispara el pre('save') que hashea la contraseña
       await new Usuario(datos).save();
-      console.log(`   • ${datos.username.padEnd(12)} — rol: ${datos.rol}`);
+      console.log(`   • ${datos.username.padEnd(12)} — rol: ${datos.rol}${datos.codigoAlumno ? ' — alumno ' + datos.codigoAlumno : ''}`);
     }
 
     console.log(`✅  ${usuarios.length} usuarios creados. Contraseña de todos: demo1234`);

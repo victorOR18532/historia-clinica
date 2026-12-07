@@ -1,39 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cursos Complementarios</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniCamacho — Cursos Complementarios</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
-    <h1>Cursos Complementarios</h1>
-    <a href="menu.html">Volver al menú</a>
 
-    <form id="formCurso">
-      <input type="hidden" id="cursoId" />
-      <input type="text" id="nombre" placeholder="Nombre del curso" required />
-      <input type="text" id="codigo" placeholder="Código (ej. CC-101)" required />
-      <input type="number" id="cupoMaximo" placeholder="Cupo máximo" value="30" min="1" required />
-      <select id="estudiantesSelect" multiple></select>
-      <button type="submit" id="btnGuardar">Guardar curso</button>
-      <button type="button" id="btnCancelar">Limpiar</button>
-    </form>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-primary px-4 shadow">
+    <div class="d-flex align-items-center gap-2">
+      <a href="/menu.html" class="btn btn-sm btn-outline-light me-2">
+        <i class="fas fa-arrow-left me-1"></i>Menú
+      </a>
+      <img src="img/logo_unicamacho.png" alt="" height="38" class="navbar-logo-white">
+    </div>
+    <span class="text-white fw-bold">
+      <i class="fas fa-graduation-cap me-2"></i><span id="tituloPagina">Cursos Complementarios</span>
+      <span class="badge bg-warning text-dark ms-2 small" id="navRol">...</span>
+    </span>
+    <span class="text-white-50 small" id="navNombre">...</span>
+  </nav>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Código</th>
-          <th>Nombre</th>
-          <th>Cupo</th>
-          <th>Estudiantes asociados</th>
-          <th>Acciones</th>
-        </tr>
-      </thead>
-      <tbody id="tablaCursos"></tbody>
-    </table>
+  <div class="container-fluid py-3 px-4">
+    <div class="row g-3">
+
+      <!-- Formulario (solo docente y administrativo) -->
+      <div class="col-lg-4" id="panelFormulario">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-primary text-white">
+            <i class="fas fa-edit me-2"></i><span id="tituloFormulario">Nuevo curso</span>
+          </div>
+          <div class="card-body">
+            <form id="formCurso">
+              <input type="hidden" id="cursoId">
+              <div class="mb-2">
+                <label class="form-label small fw-semibold text-muted" for="nombre">Nombre *</label>
+                <input type="text" id="nombre" class="form-control form-control-sm" placeholder="Ej: Excel Avanzado" required>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold text-muted" for="codigo">Código *</label>
+                  <input type="text" id="codigo" class="form-control form-control-sm" placeholder="CC-101" required>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold text-muted" for="cupoMaximo">Cupo máximo *</label>
+                  <input type="number" id="cupoMaximo" class="form-control form-control-sm" value="30" min="1" required>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold text-muted" for="estudiantesSelect">
+                  Estudiantes inscritos <span class="text-muted">(Ctrl + clic para varios)</span>
+                </label>
+                <select id="estudiantesSelect" class="form-select form-select-sm" multiple size="9"></select>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="submit" id="btnGuardar" class="btn btn-success btn-sm">
+                  <i class="fas fa-save me-1"></i>Guardar curso
+                </button>
+                <button type="button" id="btnCancelar" class="btn btn-secondary btn-sm">
+                  <i class="fas fa-eraser me-1"></i>Limpiar
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla de cursos -->
+      <div class="col-lg" id="panelTabla">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="text-muted small">
+            Colección: <code>cursocomplementarios</code> |
+            <strong id="totalCursos">0</strong> documentos
+          </span>
+          <button class="btn btn-sm btn-outline-secondary" onclick="cargarCursos()">
+            <i class="fas fa-sync-alt"></i>
+          </button>
+        </div>
+        <div class="card shadow-sm border-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>Código</th>
+                  <th>Nombre</th>
+                  <th>Cupo</th>
+                  <th>Estudiantes asociados (JOIN con alumnos)</th>
+                  <th id="thAcciones">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaCursos">
+                <tr><td colspan="5" class="text-center text-muted py-4">Cargando...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <div id="alertaFlotante" class="alert-flotante d-none"></div>
 
   <script src="js/cursos.js"></script>
 </body>

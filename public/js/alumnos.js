@@ -29,7 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Mostrar/ocultar botón "Nuevo" según rol
   const btnNuevo = document.getElementById('btnNuevo');
-  if (usuario.rol === 'estudiante') btnNuevo.style.display = 'none';
+  if (usuario.rol === 'estudiante') {
+    btnNuevo.style.display = 'none';
+    // El estudiante solo ve SU información: no hay búsqueda ni lista de compañeros
+    document.getElementById('inputBuscar').closest('.input-group').style.display = 'none';
+    document.getElementById('tituloPagina').textContent = 'Mi información';
+  }
 
   // Búsqueda en tiempo real
   document.getElementById('inputBuscar').addEventListener('input', (e) => {
@@ -50,6 +55,11 @@ async function cargarAlumnos(buscar = '') {
 
     document.getElementById('totalAlumnos').textContent = data.total || 0;
     renderizarLista(data.alumnos || []);
+
+    // Estudiante: abrir directamente su propio registro
+    if (usuario.rol === 'estudiante' && (data.alumnos || []).length === 1 && !alumnoActivoId) {
+      seleccionarAlumno(data.alumnos[0]._id);
+    }
   } catch (err) {
     mostrarAlerta('Error al conectar con el servidor.', 'danger');
   }

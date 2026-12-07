@@ -19,6 +19,7 @@ const express = require('express');
 const router  = express.Router();
 
 const Alumno = require('../models/Alumno');
+const CursoComplementario = require('../models/CursoComplementario');
 const { verificarAuth, verificarRol } = require('../middleware/auth');
 
 // Todas las rutas de alumnos requieren autenticación
@@ -26,7 +27,15 @@ router.use(verificarAuth);
 
 // Obtiene el usuario autenticado según cómo lo adjunte middleware/auth.js
 function obtenerUsuario(req) {
-  return req.user || (req.session && req.session.user) || null;
+  // middleware/auth.js adjunta la sesión en req.usuario
+  const u = req.usuario || req.user || (req.session && req.session.user) || null;
+
+  // El login guarda en la sesión el campo codigoAlumno (vínculo usuario → alumno).
+  // Se expone como "codigo" para que el filtro de propiedad lo encuentre.
+  if (u && !u.codigo && u.codigoAlumno) {
+    return { ...u, codigo: u.codigoAlumno };
+  }
+  return u;
 }
 
 function esEstudiante(rol) {
@@ -203,10 +212,14 @@ router.put('/:id', async (req, res) => {
     }
 
     // Evitar que un estudiante modifique campos sensibles como codigo o rol/activo si no corresponde
-    const datosActualizar = { ...req.body };
+    let datosActualizar = { ...req.body };
     if (esPropio && !tieneRolEdicion) {
-      delete datosActualizar._id;
-      delete datosActualizar.codigo;
+      // El estudiante solo puede cambiar sus datos de contacto; no su promedio,
+      // código, estado ni programa.
+      const permitidos = ['direccion', 'edad'];
+      datosActualizar = Object.fromEntries(
+        Object.entries(datosActualizar).filter(([campo]) => permitidos.includes(campo))
+      );
     }
 
     const alumno = await Alumno.findByIdAndUpdate(
@@ -242,9 +255,16 @@ router.delete('/:id', verificarRol('administrativo'), async (req, res) => {
       return res.status(404).json({ ok: false, mensaje: 'Alumno no encontrado.' });
     }
 
+    // Integridad referencial: se quita al alumno de los cursos donde estaba
+    // inscrito (MongoDB no lo hace solo, como sí haría una FK en SQL).
+    const { modifiedCount } = await CursoComplementario.updateMany(
+      { estudiantes: alumno._id },
+      { $pull: { estudiantes: alumno._id } }
+    );
+
     res.json({
       ok: true,
-      mensaje: `Alumno "${alumno.nombre} ${alumno.apellido}" eliminado.`,
+      mensaje: `Alumno "${alumno.nombre} ${alumno.apellido}" eliminado (retirado de ${modifiedCount} cursos).`,
       alumnoEliminado: alumno
     });
 

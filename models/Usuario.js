@@ -43,6 +43,16 @@ const usuarioSchema = new mongoose.Schema(
       required: true
     },
 
+    // Código del alumno vinculado (solo para el rol "estudiante").
+    // Une al usuario con su documento de la colección "alumnos" para que
+    // un estudiante solo pueda ver SU propia información.
+    codigoAlumno: {
+      type: String,
+      trim: true,
+      uppercase: true,
+      default: ''
+    },
+
     // Estado del usuario
     activo: {
       type: Boolean,

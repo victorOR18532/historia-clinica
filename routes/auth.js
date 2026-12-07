@@ -74,7 +74,8 @@ router.post('/login', async (req, res) => {
       usuarioId: usuario._id.toString(),
       nombre:    usuario.nombre,
       username:  usuario.username,
-      rol:       usuario.rol
+      rol:       usuario.rol,
+      codigoAlumno: usuario.codigoAlumno || ''   // vínculo con la colección alumnos
     });
 
     // 8. Responder con el token y datos del usuario
@@ -85,7 +86,8 @@ router.post('/login', async (req, res) => {
       usuario: {
         nombre:   usuario.nombre,
         username: usuario.username,
-        rol:      usuario.rol
+        rol:      usuario.rol,
+        codigoAlumno: usuario.codigoAlumno || ''
       }
     });
 

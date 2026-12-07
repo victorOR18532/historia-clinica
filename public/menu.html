@@ -57,6 +57,30 @@
         </div>
       </div>
 
+      <!-- Cursos Complementarios -->
+      <div class="col-md-4">
+        <div class="card menu-card text-center shadow h-100 border-0"
+             onclick="window.location.href='/cursos.html'" style="cursor:pointer;">
+          <div class="card-body py-5">
+            <div class="menu-icon bg-info text-white rounded-circle mx-auto mb-4"
+                 style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;">
+              <i class="fas fa-graduation-cap fa-2x"></i>
+            </div>
+            <h5 class="fw-bold text-info">Cursos Complementarios</h5>
+            <p class="text-muted small mt-2">
+              Administrar cursos y asociar estudiantes
+              con relación a <code>alumnos</code>
+            </p>
+            <a href="cursos.html" class="btn btn-outline-info btn-sm mt-2" onclick="event.stopPropagation();">
+              Cursos Complementarios
+            </a>
+            <div class="mt-2">
+              <span class="badge bg-info text-dark">Colección: cursocomplementarios</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Info de BD (pedagógico) -->
       <div class="col-md-4">
         <div class="card menu-card text-center shadow h-100 border-0 card-info-bd">
@@ -75,6 +99,10 @@
               <div class="d-flex justify-content-between border-bottom py-1">
                 <span><i class="fas fa-layer-group text-primary me-1"></i> alumnos</span>
                 <span class="badge bg-secondary" id="cntAlumnos">...</span>
+              </div>
+              <div class="d-flex justify-content-between border-bottom py-1">
+                <span><i class="fas fa-layer-group text-info me-1"></i> cursocomplementarios</span>
+                <span class="badge bg-secondary" id="cntCursos">...</span>
               </div>
             </div>
           </div>
@@ -132,14 +160,26 @@
     // ── Cargar contadores de colecciones ─────────────────────
     async function cargarContadores() {
       try {
-        const r = await fetch('/api/alumnos', {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        const d = await r.json();
-        if (d.ok) {
-          document.getElementById('cntAlumnos').textContent = d.total + ' docs';
+        const headers = { 'Authorization': `Bearer ${token}` };
+
+        const rAlumnos = await fetch('/api/alumnos', { headers });
+        const dAlumnos = await rAlumnos.json();
+        if (dAlumnos.ok) {
+          const totalAlumnos = typeof dAlumnos.total === 'number'
+            ? dAlumnos.total
+            : (dAlumnos.alumnos ? dAlumnos.alumnos.length : 0);
+          document.getElementById('cntAlumnos').textContent = totalAlumnos + ' docs';
           document.getElementById('cntAlumnos').className = 'badge bg-primary';
         }
+
+        const rCursos = await fetch('/api/cursos', { headers });
+        const dCursos = await rCursos.json();
+        if (dCursos.ok) {
+          const totalCursos = Array.isArray(dCursos.cursos) ? dCursos.cursos.length : 0;
+          document.getElementById('cntCursos').textContent = totalCursos + ' docs';
+          document.getElementById('cntCursos').className = 'badge bg-info text-dark';
+        }
+
         document.getElementById('cntUsuarios').textContent = '---';
       } catch (e) {
         console.error('Error cargando contadores:', e);

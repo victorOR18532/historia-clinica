@@ -8,9 +8,10 @@
 require('dotenv').config();
 
 // 2. Importar dependencias
-const express  = require('express');  // Framework web
-const mongoose = require('mongoose'); // ODM para MongoDB
-const path     = require('path');     // Manejo de rutas del sistema de archivos
+const express      = require('express');  // Framework web
+const mongoose     = require('mongoose'); // ODM para MongoDB
+const path         = require('path');     // Manejo de rutas del sistema de archivos
+const cursosRoutes = require('./routes/cursos');
 
 // 3. Crear la aplicación Express
 const app  = express();
@@ -54,6 +55,9 @@ app.use('/api/auth', require('./routes/auth'));
 
 // Rutas del CRUD de alumnos: /api/alumnos
 app.use('/api/alumnos', require('./routes/alumnos'));
+
+// Rutas del CRUD de cursos complementarios: /api/cursos
+app.use('/api/cursos', cursosRoutes);
 
 // ─────────────────────────────────────────────────────────────
 //  RUTA RAÍZ → redirige al login
